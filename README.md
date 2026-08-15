@@ -1,7 +1,7 @@
 # Riddle++
 
 
-[Riddle--](https://github.com/Offblink/Riddle--) 的进化版。与 Riddle-- 的单 HTML 文件不同，Riddle++ 采用**多文件架构**：JS 模块各司其职，CSS 独立，全局命名空间加载。零构建，双击即开。
+[Riddle--](https://github.com/Offblink/Riddle--) 的进化版。与 Riddle-- 的单 HTML 文件不同，Riddle++ 采用**多文件架构**：TS 模块各司其职，CSS 独立，全局命名空间加载。**源码为 TypeScript**，编译产物已提交至 `build/js/`，零构建双击即开不变。
 
 > **为什么不是取代 Riddle--？** 不同的需求需要不同的产品。Riddle-- 轻量、极致简洁，适合纯文字手写日记；Riddle++ 加入了识图和 AI 绘图，适合想要更丰富交互的用户。两者并存，各取所需。
 ## 与 riddle / Riddle-- 的差异
@@ -25,6 +25,14 @@
 ```bash
 cp config.example.js config.js   # 填入 API Key
 # 双击 index.html
+```
+
+**开发（改源码后需重新构建）**：
+
+```bash
+npm install
+npm run build   # tsc 将 js/*.ts 编译到 build/js/
+# 再双击 index.html
 ```
 
 - **文字回复**：DeepSeek API Key（免费注册）
@@ -70,13 +78,15 @@ Riddle++/
 ├── index.html
 ├── css/style.css
 ├── js/
-│   ├── main.js          # 状态机 + 指针事件 + 流程编排
-│   ├── canvas.js        # Canvas 初始化、墨迹、截图
-│   ├── recognition.js   # Google IME 手写识别
-│   ├── api.js           # 文字 LLM / Vision LLM / DALL·E 客户端
-│   ├── binarize.js      # Otsu 自适应二值化
-│   ├── animation.js     # 文字逐字 reveal、渐隐过渡
-│   └── settings.js      # 配置数据层 + 设置面板 DOM 绑定
+│   ├── main.ts          # 状态机 + 指针事件 + 流程编排
+│   ├── canvas.ts        # Canvas 初始化、墨迹、截图
+│   ├── recognition.ts   # Google IME 手写识别
+│   ├── api.ts           # 文字 LLM / Vision LLM / DALL·E 客户端
+│   ├── binarize.ts      # Otsu 自适应二值化
+│   ├── animation.ts     # 文字逐字 reveal、渐隐过渡
+│   ├── settings.ts      # 配置数据层 + 设置面板 DOM 绑定
+│   └── globals.d.ts     # RP 命名空间全局类型声明
+├── build/js/            # tsc 编译产物（已提交，双击即开）
 ├── config.example.js
 ├── config.js            # 用户配置（gitignore）
 ├── Monocraft.ttf
