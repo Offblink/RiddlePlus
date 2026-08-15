@@ -1,0 +1,24 @@
+{
+  "name": "riddleplus",
+  "version": "1.0.0",
+  "description": "[Riddle--](https://github.com/Offblink/Riddle--) 的进化版。与 Riddle-- 的单 HTML 文件不同，Riddle++ 采用**多文件架构**：JS 模块各司其职，CSS 独立，全局命名空间加载。零构建，双击即开。",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "echo \"Open tests/test.html in a browser to run the test suite\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Offblink/RiddlePlus.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Offblink/RiddlePlus/issues"
+  },
+  "homepage": "https://github.com/Offblink/RiddlePlus#readme",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
