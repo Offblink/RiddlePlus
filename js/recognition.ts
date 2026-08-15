@@ -1,9 +1,9 @@
-// recognition.js — Google IME handwriting recognition
-var RP = window.RP || {};
+// recognition.ts — Google IME handwriting recognition
+window.RP = window.RP || ({} as RPNamespace);
 
-RP.recognizeHandwriting = function(trace, language, cssW, cssH) {
-  return new Promise(function(resolve, reject) {
-    var data = JSON.stringify({
+RP.recognizeHandwriting = function (trace, language, cssW, cssH) {
+  return new Promise<string | null>(function (resolve, reject) {
+    const data = JSON.stringify({
       "options": "enable_pre_space",
       "requests": [{
         "writing_guide": {
@@ -15,14 +15,18 @@ RP.recognizeHandwriting = function(trace, language, cssW, cssH) {
       }]
     });
 
-    var xhr = new XMLHttpRequest();
-    xhr.addEventListener("readystatechange", function() {
+    const xhr = new XMLHttpRequest();
+    xhr.addEventListener("readystatechange", function () {
       if (xhr.readyState === 4) {
         if (xhr.status === 200) {
           try {
-            var resp = JSON.parse(xhr.responseText);
-            if (resp.length === 1) reject(new Error(resp[0]));
-            else resolve((resp[1][0][1] || [])[0] || null);
+            const resp = JSON.parse(xhr.responseText) as unknown[];
+            if (resp.length === 1) reject(new Error(resp[0] as string));
+            else {
+              const candidates = resp[1] as unknown[][];
+              const items = (candidates[0][1] || []) as string[];
+              resolve(items[0] || null);
+            }
           } catch (e) {
             reject(new Error('解析识别结果失败'));
           }

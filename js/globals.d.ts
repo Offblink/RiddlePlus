@@ -46,6 +46,8 @@ interface BinarizeOptions {
   threshold?: number;
 }
 
+type DrawableImage = HTMLImageElement | HTMLCanvasElement;
+
 interface SettingsCallbacks {
   onPreview?: () => void;
   onLoadExternalImage?: (dataUrl: string) => void;
@@ -72,7 +74,7 @@ interface RPNamespace {
   getInkBounds(strokes: Stroke[]): InkBounds | null;
   renderImage(
     ctx: CanvasRenderingContext2D,
-    image: CanvasImageSource,
+    image: DrawableImage,
     cssW: number,
     cssH: number
   ): { x: number; y: number; w: number; h: number };
@@ -109,7 +111,7 @@ interface RPNamespace {
     fH: number,
     charDrawTime: number
   ): Promise<void>;
-  revealImage(ctx: CanvasRenderingContext2D, image: CanvasImageSource, cssW: number, cssH: number): Promise<void>;
+  revealImage(ctx: CanvasRenderingContext2D, image: DrawableImage, cssW: number, cssH: number): Promise<void>;
 
   // settings.js
   loadSettings(): RPSettings;
